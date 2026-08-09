@@ -1,0 +1,75 @@
+﻿.win-tooltip-host,
+.win-tooltip-anchor {
+  display: inline-flex;
+  position: relative;
+}
+
+.win-tooltip {
+  position: fixed;
+  z-index: var(--win-tooltip-z-index, var(--win-tip-z-index, 2147483647));
+  min-width: max-content;
+  max-width: 320px;
+  padding: 6px 9px 8px;
+  overflow-wrap: anywhere;
+  color: var(--ToolTipForegroundBrush, var(--text-primary));
+  --win-acrylic-fill: color-mix(
+    in srgb,
+    var(--ToolTipBackgroundBrush, var(--AcrylicInAppFillColorDefaultBrush, var(--flyout-background, var(--flyout-bg)))) 78%,
+    transparent
+  );
+  background: var(
+    --ToolTipBackgroundBrush,
+    var(--AcrylicInAppFillColorDefaultBrush, var(--flyout-background, var(--flyout-bg, #2c2c2c)))
+  );
+  background-clip: padding-box;
+  border: 1px solid var(--ToolTipBorderBrush, var(--surface-stroke-color-flyout, var(--flyout-border)));
+  border-radius: var(--ControlCornerRadius, 4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: var(--flyout-backdrop, blur(30px) saturate(160%));
+  backdrop-filter: var(--flyout-backdrop, blur(30px) saturate(160%));
+  font-family: var(--ContentControlThemeFontFamily, 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif);
+  font-size: 12px;
+  line-height: 16px;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.win-tooltip .win-text-block {
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.win-tooltip-enter-active {
+  animation: win-tooltip-fade-in 167ms linear both;
+}
+
+.win-tooltip-leave-active {
+  animation: win-tooltip-fade-out 167ms linear both;
+}
+
+@keyframes win-tooltip-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes win-tooltip-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win-tooltip-enter-active,
+  .win-tooltip-leave-active {
+    animation-duration: 1ms;
+  }
+}

@@ -1,0 +1,26 @@
+﻿.win-text-block {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--ContentControlThemeFontFamily, 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif);
+  font-size: var(--ControlContentThemeFontSize, 14px);
+  line-height: 20px;
+  white-space: normal;
+  overflow-wrap: normal;
+  user-select: none;
+}
+
+.win-text-block.CustomTextBlockStyle {
+  font-family: 'Comic Sans MS';
+  font-style: italic;
+}
+
+.win-text-block.is-selectable {
+  cursor: text;
+}
+
+.win-text-block::selection {
+  background-color: var(--win-text-selection-color, var(--TextBlockSelectionHighlightColor, Highlight));
+  color: HighlightText;
+}

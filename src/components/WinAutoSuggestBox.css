@@ -1,0 +1,75 @@
+.win-autosuggest {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  app-region: no-drag;
+  -webkit-app-region: no-drag;
+}
+
+.win-autosuggest-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid var(--ctrl-border);
+  background: var(--ctrl-fill-default);
+  color: var(--text-primary);
+}
+
+.win-autosuggest-box:focus-within {
+  border-color: var(--accent-base);
+}
+
+.win-autosuggest-icon {
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', sans-serif;
+  color: var(--text-secondary);
+}
+
+.win-autosuggest-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.win-autosuggest-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: 8px;
+  border: 1px solid var(--card-stroke);
+  background: var(--flyout-bg, var(--card-bg));
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+  z-index: 40;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.win-autosuggest-list button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 8px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.win-autosuggest-list button:hover:not(:disabled) {
+  background: var(--subtle-secondary);
+}
+
+.win-autosuggest-list button:disabled {
+  color: var(--text-secondary);
+  cursor: default;
+}

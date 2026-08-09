@@ -1,0 +1,74 @@
+.win-pivot {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.win-pivot-title {
+  margin: 0 12px 4px;
+  letter-spacing: 0.02em;
+}
+
+.win-pivot-header-panel {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  overflow-x: auto;
+  padding: 0 4px;
+  scrollbar-width: none;
+}
+
+.win-pivot-header-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.win-pivot-header-item {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 12px 16px 14px;
+  cursor: pointer;
+  font: inherit;
+  flex: 0 0 auto;
+}
+
+.win-pivot-header-item:hover {
+  color: var(--text-primary);
+  background: var(--subtle-secondary);
+}
+
+.win-pivot-header-item.is-selected {
+  color: var(--text-primary);
+}
+
+.win-pivot-header-content {
+  display: inline-block;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.win-pivot-selected-pipe {
+  position: absolute;
+  right: 12px;
+  bottom: 2px;
+  left: 12px;
+  height: 3px;
+  border-radius: 1.5px;
+  background: var(--accent-base);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.win-pivot-header-item.is-selected .win-pivot-selected-pipe {
+  opacity: 1;
+}
+
+.win-pivot-item-presenter {
+  min-width: 0;
+  margin: 12px;
+  padding-top: 4px;
+}

@@ -1,0 +1,102 @@
+.win-commandbar {
+  --commandbar-fill: var(--card-bg, transparent);
+  background: transparent;
+  border-bottom: 1px solid var(--card-stroke);
+  min-height: 48px;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.win-commandbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--commandbar-fill);
+}
+
+.win-commandbar.open {
+  --commandbar-fill: var(--AcrylicInAppFillColorDefaultBrush, var(--flyout-bg, var(--card-bg)));
+  -webkit-backdrop-filter: var(--flyout-backdrop, blur(30px));
+  backdrop-filter: var(--flyout-backdrop, blur(30px));
+}
+
+.commandbar-primary {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  overflow: hidden;
+}
+
+.commandbar-primary-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+}
+
+.commandbar-overflow-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0 12px;
+}
+
+.commandbar-overflow-button:hover,
+.commandbar-overflow-button.active {
+  background: var(--subtle-secondary);
+}
+
+.commandbar-overflow-button .symbol-icon {
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'WinUIOnWebIcons', sans-serif;
+  font-size: 16px;
+}
+
+.commandbar-secondary-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+}
+
+.commandbar-secondary {
+  position: fixed;
+  z-index: 999;
+  min-width: 200px;
+  max-width: 400px;
+  isolation: isolate;
+  background: var(--AcrylicInAppFillColorDefaultBrush, var(--flyout-bg, var(--card-bg)));
+  border: 1px solid var(--card-stroke);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+  padding: 4px 0;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.commandbar-secondary-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.commandbar-secondary .win-appbar-button {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+
+.commandbar-separator {
+  height: 1px;
+  background: var(--card-stroke);
+  margin: 4px 0;
+}

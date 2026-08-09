@@ -1,0 +1,155 @@
+.win-date-picker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.picker-header {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.win-date-picker .picker-btn {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 296px;
+  height: 32px;
+  min-width: 296px;
+  border-radius: 4px;
+  font-size: 14px;
+  gap: 0;
+  padding: 0;
+}
+
+.picker-column-text {
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--ctrl-border, var(--stroke-divider));
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.picker-month-text {
+  flex: 132 1 0;
+  justify-content: flex-start;
+  padding-left: 12px;
+}
+
+.picker-day-text,
+.picker-year-text {
+  flex: 78 1 0;
+  justify-content: center;
+}
+
+.picker-column-text:last-child {
+  border-right: none;
+}
+
+.picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+}
+
+.picker-flyout {
+  position: fixed;
+  z-index: 100;
+  isolation: isolate;
+  background: var(--flyout-bg, var(--card-bg));
+  border: 1px solid var(--stroke-surface-flyout, var(--flyout-border, var(--card-stroke)));
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+  -webkit-backdrop-filter: var(--flyout-backdrop, blur(30px));
+  backdrop-filter: var(--flyout-backdrop, blur(30px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 296px;
+  max-height: 398px;
+}
+
+.picker-columns {
+  position: relative;
+  display: flex;
+  height: 280px;
+  overflow: hidden;
+}
+
+.picker-columns::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 40px;
+  border-radius: 4px;
+  background: var(--accent-base);
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.picker-col-divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--stroke-divider, var(--card-stroke));
+  pointer-events: none;
+  position: relative;
+  z-index: 3;
+}
+
+.picker-col-root {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.picker-col-scroll {
+  height: 280px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.picker-col-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.picker-item {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.picker-month-text + .picker-col-root .picker-item,
+.picker-col-root:first-child .picker-item {
+  justify-content: flex-start;
+  padding-left: 12px;
+}
+
+.picker-item.is-selected {
+  font-weight: 600;
+}
+
+.picker-actions {
+  display: flex;
+  height: 41px;
+  border-top: 1px solid var(--stroke-divider, var(--card-stroke));
+}
+
+.picker-action-btn {
+  flex: 1;
+}
+
+.picker-action-btn .icon {
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'WinUIOnWebIcons', sans-serif;
+  font-size: 16px;
+}

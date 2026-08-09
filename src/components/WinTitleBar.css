@@ -1,0 +1,332 @@
+﻿.win-titlebar-window-controls {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  margin-left: auto;
+  app-region: no-drag;
+  -webkit-app-region: no-drag;
+  grid-column: 12;
+}
+
+.win-titlebar-window-controls button {
+  width: 46px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', sans-serif;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.win-titlebar-window-controls button:hover {
+  background: var(--subtle-secondary);
+}
+
+.win-titlebar-window-controls button.is-close:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+
+.win-titlebar button,
+.win-titlebar-content,
+.win-titlebar-right-header {
+  app-region: no-drag;
+  -webkit-app-region: no-drag;
+}
+
+.win-titlebar {
+    --TitleBarCompactHeight: 32px;
+    --TitleBarExpandedHeight: 48px;
+    --TitleBarBackButtonWidth: 40px;
+    --TitleBarPaneToggleButtonWidth: 40px;
+    --TitleBarLeftPaddingWidth: 2px;
+    --TitleBarRightPaddingWidth: 0px;
+    --TitleBarLeftHeaderPaddingWidth: 14px;
+    --TitleBarHeaderNegativeInsetPaddingWidth: 2px;
+    --TitleBarMinDragRegionWidth: 48px;
+    --TitleBarDeactivatedOpacity: 0.5;
+    --TitleBarCompactContentMargin: 0 16px 0 0;
+    --TitleBarIconMaxWidth: 16px;
+    --TitleBarIconMaxHeight: 16px;
+    --TitleBarIconMargin: 0 8px 0 0;
+    --TitleBarTitleMargin: 0 12px 0 0;
+    --TitleBarSubtitleMargin: 0 16px 0 0;
+    --TitleBarForegroundBrush: var(--text-primary);
+    --TitleBarDeactivatedForegroundBrush: var(--text-tertiary);
+    --TitleBarSubtitleForegroundBrush: var(--text-secondary);
+    --TitleBarSubtitleDeactivatedForegroundBrush: var(--text-tertiary);
+    --TitleBarBackButtonBackground: transparent;
+    --TitleBarBackButtonBackgroundPointerOver: var(--subtle-secondary);
+    --TitleBarBackButtonBackgroundPressed: var(--subtle-tertiary);
+    --TitleBarBackButtonForegroundDisabled: var(--text-disabled);
+    --TitleBarPaneToggleButtonBackground: transparent;
+    --TitleBarPaneToggleButtonBackgroundPointerOver: var(--subtle-secondary);
+    --TitleBarPaneToggleButtonBackgroundPressed: var(--subtle-tertiary);
+
+    position: fixed;
+    top: 0;
+    top: env(titlebar-area-y, 0);
+    left: 0;
+    left: env(titlebar-area-x, 0);
+    width: 100%;
+    width: env(titlebar-area-width, 100%);
+    height: var(--TitleBarExpandedHeight);
+    height: max(env(titlebar-area-height, 0px), var(--TitleBarExpandedHeight));
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns:
+      var(--TitleBarLeftPaddingWidth)
+      auto
+      auto
+      auto
+      var(--TitleBarLeftHeaderPaddingWidth)
+      auto
+      auto
+      auto
+      1fr
+      auto
+      var(--TitleBarMinDragRegionWidth)
+      var(--TitleBarRightPaddingWidth);
+    align-items: stretch;
+    overflow: hidden;
+    background: transparent;
+    color: var(--TitleBarForegroundBrush);
+    font-family: var(--ContentControlThemeFontFamily, 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif);
+    user-select: none;
+    app-region: drag;
+    -webkit-app-region: drag;
+    z-index: 9999;
+  }
+
+  .win-titlebar.is-compact-height {
+    height: var(--TitleBarCompactHeight);
+    height: max(env(titlebar-area-height, 0px), var(--TitleBarCompactHeight));
+  }
+
+  .win-titlebar.is-negative-inset-spacing {
+    --TitleBarLeftHeaderPaddingWidth: var(--TitleBarHeaderNegativeInsetPaddingWidth);
+  }
+
+  .win-titlebar-left-padding {
+    grid-column: 1;
+  }
+
+  .win-titlebar-back-button {
+    grid-column: 2;
+  }
+
+  .win-titlebar-pane-toggle-button {
+    grid-column: 3;
+  }
+
+  .win-titlebar-left-header {
+    grid-column: 4;
+  }
+
+  .win-titlebar-left-header-padding {
+    grid-column: 5;
+  }
+
+  .win-titlebar-icon {
+    grid-column: 6;
+  }
+
+  .win-titlebar-title {
+    grid-column: 7;
+  }
+
+  .win-titlebar-subtitle {
+    grid-column: 8;
+  }
+
+  .win-titlebar-content {
+    grid-column: 9;
+  }
+
+  .win-titlebar-right-header {
+    grid-column: 10;
+  }
+
+  .win-titlebar-min-drag-region {
+    grid-column: 11;
+  }
+
+  .win-titlebar-right-padding {
+    grid-column: 12;
+  }
+
+  .win-titlebar-back-button,
+  .win-titlebar-pane-toggle-button {
+    box-sizing: border-box;
+    width: var(--TitleBarBackButtonWidth);
+    margin: 2px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ControlCornerRadius, 4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--TitleBarForegroundBrush);
+    background: var(--TitleBarBackButtonBackground);
+    cursor: pointer;
+    font-family: var(--SymbolThemeFontFamily, 'WinUIOnWebIcons');
+    font-size: 16px;
+    transition: background var(--fast-duration) var(--fast-out-slow-in), color var(--fast-duration) var(--fast-out-slow-in);
+  }
+
+  .win-titlebar-pane-toggle-button {
+    width: var(--TitleBarPaneToggleButtonWidth);
+  }
+
+  .win-titlebar-back-button .icon,
+  .win-titlebar-pane-toggle-button .icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    line-height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .win-titlebar-back-button .animated-icon-back {
+    font-size: 11px;
+  }
+
+  .win-titlebar-back-button:hover:not(:disabled),
+  .win-titlebar-pane-toggle-button:hover {
+    background: var(--TitleBarBackButtonBackgroundPointerOver);
+  }
+
+  .win-titlebar-back-button:active:not(:disabled),
+  .win-titlebar-pane-toggle-button:active {
+    background: var(--TitleBarBackButtonBackgroundPressed);
+    color: var(--text-secondary);
+  }
+
+  .win-titlebar-back-button:disabled {
+    color: var(--TitleBarBackButtonForegroundDisabled);
+    cursor: default;
+  }
+
+  .win-titlebar.is-deactivated .win-titlebar-back-button,
+  .win-titlebar.is-deactivated .win-titlebar-pane-toggle-button {
+    color: var(--TitleBarDeactivatedForegroundBrush);
+  }
+
+  .win-titlebar-left-header,
+  .win-titlebar-right-header {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .win-titlebar.is-deactivated .win-titlebar-left-header,
+  .win-titlebar.is-deactivated .win-titlebar-right-header,
+  .win-titlebar.is-deactivated .win-titlebar-content,
+  .win-titlebar.is-deactivated .win-titlebar-icon {
+    opacity: var(--TitleBarDeactivatedOpacity);
+  }
+
+  .win-titlebar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    min-width: var(--TitleBarIconMaxWidth);
+    min-height: var(--TitleBarIconMaxHeight);
+    max-width: var(--TitleBarIconMaxWidth);
+    max-height: var(--TitleBarIconMaxHeight);
+    margin: var(--TitleBarIconMargin);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .win-titlebar-icon img,
+  .win-titlebar-icon-glyph {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .win-titlebar-icon-glyph {
+    font-family: 'WinUIonWebIcons';
+  }
+
+  .win-titlebar .win-titlebar-title,
+  .win-titlebar .win-titlebar-subtitle {
+    display: flex;
+    align-items: center;
+    align-self: center;
+    min-width: 0;
+    max-width: 100%;
+    height: 16px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .win-titlebar .win-titlebar-title {
+    margin: var(--TitleBarTitleMargin);
+    color: var(--TitleBarForegroundBrush);
+  }
+
+  .win-titlebar .win-titlebar-subtitle {
+    margin: var(--TitleBarSubtitleMargin);
+    color: var(--TitleBarSubtitleForegroundBrush);
+  }
+
+  .win-titlebar.is-deactivated .win-titlebar-title {
+    color: var(--TitleBarDeactivatedForegroundBrush);
+  }
+
+  .win-titlebar.is-deactivated .win-titlebar-subtitle {
+    color: var(--TitleBarSubtitleDeactivatedForegroundBrush);
+  }
+
+  .win-titlebar-content {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .win-titlebar-content.is-content-stretch > * {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .win-titlebar-min-drag-region {
+    min-width: var(--TitleBarMinDragRegionWidth);
+  }
+
+  .win-titlebar button,
+  .win-titlebar input,
+  .win-titlebar select,
+  .win-titlebar textarea,
+  .win-titlebar a[href],
+  .win-titlebar [role='button'],
+  .win-titlebar [tabindex]:not([tabindex='-1']),
+  .win-titlebar [contenteditable='true'] {
+    app-region: no-drag;
+    -webkit-app-region: no-drag;
+  }
+
+  .win-titlebar [data-drag-region='true'] {
+    app-region: drag !important;
+    -webkit-app-region: drag !important;
+  }
+
+  .win-titlebar [data-drag-region='false'] {
+    app-region: no-drag !important;
+    -webkit-app-region: no-drag !important;
+  }

@@ -1,0 +1,87 @@
+.win-horizontal-scroll-container {
+  position: relative;
+  min-width: 0;
+}
+
+.win-horizontal-scroll-scroller {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+}
+
+.win-horizontal-scroll-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.win-horizontal-scroll-content {
+  display: grid;
+  margin: 0 36px;
+  width: max-content;
+}
+
+.win-horizontal-scroll-button {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  isolation: isolate;
+  background: transparent;
+  background-clip: padding-box;
+  border: 1px solid var(--ControlStrokeColorDefaultBrush, var(--control-stroke-color-default, var(--ctrl-border)));
+  box-sizing: border-box;
+  border-radius: var(--ControlCornerRadius, 4px);
+  -webkit-backdrop-filter: var(--flyout-backdrop);
+  backdrop-filter: var(--flyout-backdrop);
+  cursor: pointer;
+  z-index: 2;
+  transform: translateY(-50%);
+  transition: background var(--fast-duration, 167ms), border-color var(--fast-duration, 167ms), color var(--fast-duration, 167ms);
+}
+
+.win-horizontal-scroll-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--flyout-bg);
+}
+
+.win-horizontal-scroll-button:hover {
+  background: transparent;
+}
+
+.win-horizontal-scroll-button:active {
+  color: var(--text-secondary);
+}
+
+.win-horizontal-scroll-button.scroll-back {
+  left: 8px;
+}
+
+.win-horizontal-scroll-button.scroll-forward {
+  right: 8px;
+}
+
+.win-horizontal-scroll-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  line-height: 1;
+  font-family: 'WinUIOnWebIcons', 'Segoe Fluent Icons', 'Segoe MDL2 Assets', sans-serif;
+}
+
+.win-horizontal-scroll-button:active .win-horizontal-scroll-arrow {
+  transform: scale(0.85);
+}

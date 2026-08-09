@@ -1,0 +1,243 @@
+﻿.win-menu-flyout-wrap {
+  position: fixed;
+  z-index: var(--win-menu-flyout-z-index, 10001);
+  border-radius: 8px;
+  overflow: visible;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: box-shadow 200ms ease;
+}
+
+.win-menu-flyout-wrap.shadow-visible {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.win-menu-flyout-wrap.is-closing {
+  animation: flyout-fade-out 100ms ease forwards;
+  pointer-events: none;
+}
+
+.win-menu-flyout {
+  position: relative;
+  --win-acrylic-fill: var(--flyout-bg, var(--layer-default));
+  --flyout-scroll-max-height: calc(var(--flyout-max-height, 600px) - 10px);
+  min-width: var(--flyout-min-width, 20px);
+  max-height: var(--flyout-max-height, 600px);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--flyout-border);
+  border-radius: 8px;
+  isolation: isolate;
+  background: transparent;
+  -webkit-backdrop-filter: var(--flyout-backdrop);
+  backdrop-filter: var(--flyout-backdrop);
+  animation: flyout-menu-open-down 250ms cubic-bezier(0.1, 0.9, 0.2, 1) both, flyout-menu-opacity 83ms linear both;
+}
+
+.win-menu-flyout:has(.win-menu-flyout-scroll.has-submenu) {
+  overflow: visible;
+}
+
+.win-menu-flyout-wrap.from-bottom .win-menu-flyout {
+  animation-name: flyout-menu-open-up, flyout-menu-opacity;
+}
+
+.win-menu-flyout-scroll {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--flyout-scroll-max-height, 70vh);
+}
+
+.win-menu-flyout-scroll > .win-scroll-viewer-viewport {
+  height: auto;
+  max-height: inherit;
+}
+
+.win-menu-flyout-scroll :deep(.scroll-content) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.win-menu-flyout-scroll.has-submenu {
+}
+
+.win-menu-flyout-item {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.win-menu-flyout-item:hover:not(.is-disabled) {
+  background: var(--subtle-secondary);
+}
+
+.win-menu-flyout-subitem {
+  position: relative;
+}
+
+.win-menu-flyout-splititem {
+  padding-right: 0;
+}
+
+.win-menu-flyout-split-divider {
+  align-self: stretch;
+  width: 1px;
+  margin: -2px 0 -2px 12px;
+  background: var(--divider-stroke-default, var(--stroke-divider));
+}
+
+.win-menu-flyout-chevron-button {
+  width: 32px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.win-menu-flyout-chevron-button:hover {
+  background: var(--subtle-secondary);
+}
+
+.win-menu-flyout-subitem.is-open {
+  background: var(--subtle-secondary);
+}
+
+.win-menu-flyout-item:active:not(.is-disabled) {
+  background: var(--subtle-tertiary);
+  color: var(--text-secondary);
+}
+
+.win-menu-flyout-item.is-disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+.win-menu-flyout-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.win-menu-flyout-accelerator {
+  width: 68px;
+  flex: 0 0 68px;
+  margin-left: 24px;
+  margin-right: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 14px;
+  text-align: left;
+}
+
+.win-menu-flyout-icon,
+.win-menu-flyout-check,
+.win-menu-flyout-check-placeholder {
+  width: 16px;
+  min-width: 16px;
+  margin-right: 12px;
+  text-align: center;
+  line-height: 1;
+}
+
+.win-menu-flyout-icon {
+  font-size: 16px;
+}
+
+.win-menu-flyout-check {
+  font-size: 12px;
+}
+
+.win-menu-flyout-chevron {
+  margin-left: 24px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.win-menu-submenu-flyout {
+  position: relative;
+  --win-acrylic-fill: var(--flyout-bg, var(--layer-default));
+  min-width: var(--flyout-min-width, 180px);
+  max-height: var(--flyout-max-height, 600px);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: visible;
+  border: 1px solid var(--flyout-border);
+  border-radius: 8px;
+  isolation: isolate;
+  background: transparent;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  -webkit-backdrop-filter: var(--flyout-backdrop);
+  backdrop-filter: var(--flyout-backdrop);
+  animation: flyout-menu-open-down 250ms cubic-bezier(0.1, 0.9, 0.2, 1) both, flyout-menu-opacity 83ms linear both;
+}
+
+.win-menu-submenu-wrap {
+  z-index: var(--win-menu-flyout-submenu-z-index, 10002);
+}
+
+.win-menu-flyout-separator {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--flyout-border);
+}
+
+.win-menu-flyout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--win-menu-flyout-overlay-z-index, 10000);
+}
+
+.win-menu-flyout-overlay.allows-anchor-hover {
+  pointer-events: none;
+}
+
+@keyframes flyout-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes flyout-menu-opacity {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes flyout-menu-open-down {
+  from {
+    transform: translateY(-16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes flyout-menu-open-up {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.win-menu-flyout-scroll.has-submenu {
+  animation: none;
+}

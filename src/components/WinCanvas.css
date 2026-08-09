@@ -1,0 +1,5 @@
+.win-canvas {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}

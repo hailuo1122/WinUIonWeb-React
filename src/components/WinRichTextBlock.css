@@ -1,0 +1,35 @@
+.win-richtextblock {
+  display: block;
+  color: var(--text-primary, #1b1b1b);
+  font-family: var(
+    --ContentControlThemeFontFamily,
+    'Segoe UI Variable',
+    'Segoe UI',
+    system-ui,
+    sans-serif
+  );
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.win-richtextblock.is-selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.win-richtextblock p {
+  margin: 0 0 12px 0;
+}
+
+.win-richtextblock p:last-child {
+  margin-bottom: 0;
+}
+
+.win-richtextblock a.hyperlink {
+  color: var(--accent-base, #0067c0);
+  text-decoration: none;
+}
+
+.win-richtextblock a.hyperlink:hover {
+  text-decoration: underline;
+}

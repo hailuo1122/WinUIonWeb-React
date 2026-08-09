@@ -1,0 +1,20 @@
+﻿.win-dd-chevron {
+    font-size: 12px;
+    line-height: 1;
+    font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'WinUIOnWebIcons', sans-serif;
+  }
+
+  .win-dropdown-btn-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .win-dropdown-btn {
+    gap: 8px;
+  }
+
+  .win-dropdown-content {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }

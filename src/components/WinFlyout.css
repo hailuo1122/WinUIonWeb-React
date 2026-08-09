@@ -1,0 +1,73 @@
+﻿.win-flyout-anchor {
+  display: inline-flex;
+}
+
+.win-flyout-dismiss-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 989;
+}
+
+.win-flyout {
+  position: fixed;
+  z-index: 990;
+  min-width: 20px;
+  max-width: min(420px, calc(100vw - 16px));
+  padding: 16px;
+  overflow: hidden;
+  color: var(--text-primary);
+  --win-acrylic-fill: var(--flyout-background, var(--flyout-bg));
+  isolation: isolate;
+  background: transparent;
+  border: 1px solid var(--surface-stroke-color-flyout, var(--flyout-border));
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --win-flyout-shadow-bleed: 32px;
+  -webkit-backdrop-filter: var(--flyout-backdrop);
+  backdrop-filter: var(--flyout-backdrop);
+}
+
+.win-flyout-scroll {
+  width: 100%;
+  max-height: inherit;
+}
+
+.win-flyout-scroll :deep(.win-scroll-viewer-viewport) {
+  height: auto;
+  max-height: inherit;
+}
+
+.win-flyout.opens-down {
+  animation: win-flyout-open-down 250ms cubic-bezier(0.1, 0.9, 0.2, 1) both, win-flyout-opacity 83ms linear both;
+}
+
+.win-flyout.opens-up {
+  animation: win-flyout-open-up 250ms cubic-bezier(0.1, 0.9, 0.2, 1) both, win-flyout-opacity 83ms linear both;
+}
+
+@keyframes win-flyout-opacity {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes win-flyout-open-down {
+  from {
+    clip-path: inset(0 0 calc(100% - 1px) 0);
+    transform: translateY(-16px);
+  }
+  to {
+    clip-path: inset(calc(-1 * var(--win-flyout-shadow-bleed)));
+    transform: translateY(0);
+  }
+}
+
+@keyframes win-flyout-open-up {
+  from {
+    clip-path: inset(calc(100% - 1px) 0 0 0);
+    transform: translateY(16px);
+  }
+  to {
+    clip-path: inset(calc(-1 * var(--win-flyout-shadow-bleed)));
+    transform: translateY(0);
+  }
+}

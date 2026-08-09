@@ -1,0 +1,6 @@
+.win-border {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 0;
+  vertical-align: top;
+}

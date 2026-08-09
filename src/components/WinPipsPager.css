@@ -1,0 +1,86 @@
+.win-pips-pager {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.win-pips-pager.orientation-vertical {
+  flex-direction: column;
+}
+
+.navigation-button,
+.pip-button {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'WinUIOnWebIcons', sans-serif;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.navigation-button {
+  width: 24px;
+  height: 24px;
+  font-size: 8px;
+}
+
+.orientation-horizontal .navigation-button {
+  transform: rotate(-90deg);
+}
+
+.navigation-button.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.navigation-button:disabled,
+.pip-button:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+.pips-viewport {
+  overflow: hidden;
+}
+
+.pips-repeater {
+  display: flex;
+  align-items: center;
+}
+
+.pips-repeater.vertical,
+.orientation-vertical .pips-repeater {
+  flex-direction: column;
+}
+
+.pip-button {
+  width: 12px;
+  height: 24px;
+}
+
+.orientation-vertical .pip-button {
+  width: 24px;
+  height: 12px;
+}
+
+.pip-glyph {
+  display: block;
+  font-size: 4px;
+}
+
+.pip-button.selected .pip-glyph,
+.pip-button:not(:disabled):hover .pip-glyph {
+  font-size: 6px;
+}
+
+.win-pips-pager.is-disabled {
+  pointer-events: none;
+}

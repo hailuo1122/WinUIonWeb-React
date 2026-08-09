@@ -1,0 +1,30 @@
+.win-popup-anchor {
+  display: inline-flex;
+}
+
+.win-popup-dismiss-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 949;
+}
+
+.win-popup {
+  position: fixed;
+  z-index: 950;
+  color: var(--text-primary);
+}
+
+.win-popup-enter-active {
+  animation: win-popup-enter 250ms cubic-bezier(0.1, 0.9, 0.2, 1) both;
+}
+
+@keyframes win-popup-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

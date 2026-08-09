@@ -1,0 +1,46 @@
+.win-list-box {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 1px solid var(--card-stroke);
+  border-radius: 0;
+  min-height: 120px;
+  max-height: 220px;
+  -webkit-backdrop-filter: var(--flyout-backdrop, blur(30px));
+  backdrop-filter: var(--flyout-backdrop, blur(30px));
+}
+
+.win-list-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--card-bg);
+}
+
+.win-list-box-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.win-list-box-item {
+  padding: 8px 12px;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background var(--fast-duration, 83ms);
+}
+
+.win-list-box-item:hover {
+  background: var(--subtle-secondary);
+}
+
+.win-list-box-item.selected {
+  background: var(--accent-base);
+  color: var(--accent-text);
+}
+
+.win-list-box-item.selected .win-text-block {
+  color: inherit;
+}

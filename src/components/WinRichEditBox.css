@@ -1,0 +1,84 @@
+.win-richtextbox {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 1px solid var(--ctrl-border-rest, rgba(0, 0, 0, 0.06));
+  border-radius: 4px;
+  background: var(--ctrl-fill-input-active, #ffffff);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.win-richtextbox.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.win-richtextbox-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--stroke-divider, rgba(0, 0, 0, 0.06));
+  background: var(--ctrl-fill-secondary, rgba(249, 249, 249, 0.5));
+}
+
+.win-richtextbox-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary, #1b1b1b);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.win-richtextbox-tool:hover {
+  background: var(--subtle-secondary, rgba(0, 0, 0, 0.04));
+}
+
+.win-richtextbox-tool:active {
+  background: var(--subtle-tertiary, rgba(0, 0, 0, 0.02));
+}
+
+.win-richtextbox-tool .icon {
+  font-size: 16px;
+}
+
+.win-richtextbox-surface {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+
+.win-richtextbox-editor {
+  flex: 1 1 auto;
+  min-height: 80px;
+  padding: 8px 12px;
+  outline: none;
+  overflow-y: auto;
+  color: var(--text-primary, #1b1b1b);
+  font-family: var(
+    --ContentControlThemeFontFamily,
+    'Segoe UI Variable',
+    'Segoe UI',
+    system-ui,
+    sans-serif
+  );
+  font-size: 14px;
+  line-height: 20px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.win-richtextbox-editor.is-empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-tertiary, rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}

@@ -1,0 +1,54 @@
+.win-breadcrumb-bar {
+  display: block;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.win-breadcrumb-items-repeater {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+}
+
+.win-breadcrumb-layout-root {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.win-breadcrumb-item-button {
+  border: 0;
+  background: transparent;
+  color: var(--accent-base);
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.win-breadcrumb-item-button:hover {
+  background: var(--subtle-secondary);
+}
+
+.win-breadcrumb-item-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.win-breadcrumb-current-item {
+  padding: 4px 8px;
+  color: var(--text-primary);
+}
+
+.win-breadcrumb-item-content {
+  white-space: nowrap;
+}
+
+.win-breadcrumb-chevron {
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'WinUIOnWebIcons', sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0 2px;
+}

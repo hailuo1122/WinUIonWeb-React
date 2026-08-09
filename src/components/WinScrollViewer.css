@@ -1,0 +1,16 @@
+.win-scroll-viewer {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.win-scroll-viewer-viewport {
+  height: 100%;
+  min-height: 0;
+}
+
+.win-scroll-viewer .scroll-content {
+  min-height: 100%;
+  box-sizing: border-box;
+}

@@ -1,0 +1,117 @@
+.win-rating-control {
+  --rating-font-size: 32px;
+  --rating-actual-size: 16px;
+  --rating-item-spacing: 8px;
+  --rating-unselected-foreground: var(--text-secondary);
+  --rating-selected-foreground: var(--accent-base);
+  --rating-placeholder-foreground: var(--text-primary);
+  --rating-pointer-placeholder-foreground: var(--control-alt-fill-color-tertiary, rgba(0, 0, 0, 0.0578));
+  --rating-disabled-selected-foreground: var(--text-disabled);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  height: 32px;
+  color: var(--text-primary);
+  user-select: none;
+  outline: none;
+}
+
+.win-rating-caption-stack {
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.win-rating-background-stack,
+.win-rating-foreground-stack {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rating-item-spacing);
+}
+
+.win-rating-background-stack {
+  height: var(--rating-actual-size);
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.win-rating-item {
+  position: relative;
+  display: block;
+  flex: 0 0 var(--rating-actual-size);
+  width: var(--rating-actual-size);
+  height: var(--rating-actual-size);
+  overflow: hidden;
+  color: currentColor;
+  pointer-events: none;
+}
+
+.win-rating-glyph {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  display: block;
+  width: var(--rating-font-size);
+  height: var(--rating-font-size);
+  font-size: var(--rating-font-size);
+  line-height: var(--rating-font-size);
+  font-weight: 400;
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'WinUIOnWebIcons', sans-serif;
+  transform: scale(0.5);
+  transform-origin: center center;
+}
+
+.win-rating-background-item {
+  color: var(--rating-unselected-foreground);
+}
+
+.win-rating-foreground-presenter {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  height: var(--rating-actual-size);
+  pointer-events: none;
+}
+
+.win-rating-foreground-item {
+  color: var(--rating-selected-foreground);
+}
+
+.win-rating-caption {
+  margin: 0 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  min-height: 16px;
+  align-self: center;
+}
+
+.win-rating-control.state-placeholder .win-rating-foreground-item {
+  color: var(--rating-placeholder-foreground);
+}
+
+.win-rating-control.state-pointer-over-placeholder .win-rating-foreground-item,
+.win-rating-control.state-unset .win-rating-foreground-item {
+  color: var(--rating-pointer-placeholder-foreground);
+}
+
+.win-rating-control.state-disabled .win-rating-foreground-item {
+  color: var(--rating-disabled-selected-foreground);
+}
+
+.win-rating-control.is-readonly .win-rating-background-stack,
+.win-rating-control.is-disabled .win-rating-background-stack {
+  cursor: default;
+}
+
+.win-rating-control.is-disabled {
+  pointer-events: none;
+}
+
+.example-theme-wrapper.theme-dark .win-rating-control,
+.win-theme-scope.theme-dark .win-rating-control {
+  --rating-pointer-placeholder-foreground: var(--control-alt-fill-color-tertiary, rgba(255, 255, 255, 0.0419));
+}

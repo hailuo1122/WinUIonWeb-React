@@ -1,0 +1,23 @@
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--app-bg, #202020);
+  color: var(--text-primary);
+  font-family: var(--ContentControlThemeFontFamily, 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif);
+}
+
+.icon {
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'Segoe UI Symbol', sans-serif;
+}
+
+.win-theme-wrapper[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+.win-theme-wrapper[data-theme='light'] {
+  color-scheme: light;
+}

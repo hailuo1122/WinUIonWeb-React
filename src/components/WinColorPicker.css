@@ -1,0 +1,218 @@
+﻿.win-color-picker {
+    --cp-spectrum-size: 256px;
+    --cp-preview-width: 44px;
+    --cp-preview-gap: 12px;
+    --cp-total-width: calc(var(--cp-spectrum-size) + var(--cp-preview-gap) + var(--cp-preview-width));
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 312px;
+    max-width: 392px;
+    padding: 0 4px;
+    user-select: none;
+  }
+
+  .win-color-picker.cp-no-preview {
+    --cp-total-width: var(--cp-spectrum-size);
+  }
+
+  .cp-spectrum-grid {
+    display: grid;
+    grid-template-columns: var(--cp-spectrum-size) auto;
+    column-gap: var(--cp-preview-gap);
+    width: var(--cp-total-width);
+    margin: 0 0 16px;
+  }
+
+  .cp-spectrum-area {
+    position: relative;
+    width: var(--cp-spectrum-size);
+    height: var(--cp-spectrum-size);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+    .cp-spectrum-area.cp-ring {
+      border-radius: 50%;
+    }
+
+  .cp-spectrum {
+    display: block;
+    width: var(--cp-spectrum-size);
+    height: var(--cp-spectrum-size);
+    cursor: crosshair;
+  }
+
+  .cp-ring .cp-spectrum {
+    border-radius: 50%;
+  }
+
+  .cp-spectrum-thumb {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--spectrum-thumb-color, white);
+    box-shadow: 0 0 2px rgba(0,0,0,0.6);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+    .cp-spectrum-thumb::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--thumb-inner, rgba(255,255,255,0.9));
+    }
+
+  .cp-preview-bar {
+    display: flex;
+    flex-direction: column;
+    width: var(--cp-preview-width);
+    gap: 0;
+    align-self: stretch;
+  }
+
+  .cp-preview-current {
+    flex: 1;
+    border-radius: 4px;
+    border: 1px solid var(--card-stroke);
+    min-height: 44px;
+  }
+
+  .cp-preview-previous {
+    flex: 1;
+    border-radius: 4px;
+    border: 1px solid var(--card-stroke);
+  }
+
+  .cp-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: var(--cp-total-width);
+    margin: 0 0 16px;
+  }
+
+  .cp-slider-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+    height: 20px;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .cp-value-track {
+    position: relative;
+    width: 100%;
+    height: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .cp-alpha-track {
+    position: relative;
+    width: 100%;
+    height: 12px;
+    border-radius: 8px;
+    background: linear-gradient(to right, transparent, var(--alpha-color, #000)), repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 8px 8px;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .cp-slider-thumb {
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--ctrl-solid-fill);
+    border: 1px solid var(--ctrl-elevation-bottom);
+    border-top-color: var(--ctrl-elevation-top);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+    .cp-slider-thumb::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      transition: transform var(--fast-duration) var(--fast-out-slow-in);
+    }
+
+  .cp-details-grid {
+    width: var(--cp-total-width);
+    display: grid;
+    grid-template-columns: 120px 8px 1fr;
+    column-gap: 0;
+    row-gap: 12px;
+    align-items: center;
+  }
+
+  .cp-details-grid > .win-combo-box {
+    grid-column: 1;
+  }
+
+  .cp-details-grid > .win-number-box {
+    grid-column: 1;
+  }
+
+  .cp-details-grid > .win-text-block {
+    grid-column: 3;
+    align-self: center;
+  }
+
+  .cp-hex-box {
+    grid-column: 3;
+    justify-self: end;
+    width: 132px;
+  }
+
+  .cp-more-row {
+    width: var(--cp-total-width);
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 12px;
+  }
+
+  .cp-more-button {
+    min-width: 120px;
+    height: 32px;
+    padding: 0;
+    justify-content: flex-end;
+    gap: 0;
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .cp-more-button::after {
+    display: none;
+  }
+
+  .cp-more-button:hover {
+    background: transparent;
+    color: var(--text-secondary);
+  }
+
+  .cp-more-button:active {
+    background: transparent;
+    color: var(--text-tertiary);
+  }
+
+  .cp-more-label {
+    margin: 0 8px 0 0;
+    line-height: 20px;
+  }
+
+  .cp-more-button .icon {
+    font-size: 12px;
+  }

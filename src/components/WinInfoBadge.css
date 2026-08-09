@@ -1,0 +1,86 @@
+.win-infobadge {
+  box-sizing: border-box;
+  min-width: 4px;
+  min-height: 4px;
+  max-height: 16px;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  border-radius: 8px;
+  background: var(--InfoBadgeBackground, var(--AccentFillColorDefaultBrush, var(--accent-base, #0067c0)));
+  color: var(--InfoBadgeForeground, var(--TextOnAccentFillColorPrimaryBrush, var(--accent-text, #ffffff)));
+  --InfoBadgeInformationalBackground: #8a8a8a;
+  --InfoBadgeSuccessBackground: #0f7b0f;
+  --InfoBadgeCautionBackground: #9d5d00;
+  --InfoBadgeCriticalBackground: #c42b1c;
+}
+
+html.theme-dark .win-infobadge {
+  --InfoBadgeInformationalBackground: #9d9d9d;
+  --InfoBadgeSuccessBackground: #6ccb5f;
+  --InfoBadgeCautionBackground: #fce100;
+  --InfoBadgeCriticalBackground: #ff99a4;
+}
+
+.win-infobadge-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.win-infobadge-value,
+.win-infobadge-icon {
+  min-width: 16px;
+  width: max-content;
+  height: 16px;
+}
+
+.win-infobadge-single-value {
+  width: 16px;
+}
+
+.win-infobadge-value-text {
+  display: inline-block;
+  margin: 0 4px 2px;
+  color: inherit;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.win-infobadge-icon-presenter {
+  display: grid;
+  place-items: center;
+  width: 8px;
+  height: 8px;
+  margin: 4px;
+}
+
+.win-infobadge-icon-glyph {
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'WinUIOnWebIcons', sans-serif;
+  font-size: 8px;
+  line-height: 8px;
+  color: inherit;
+}
+
+.win-infobadge-attention {
+  --InfoBadgeBackground: var(--SystemFillColorAttentionBrush, var(--accent-base, #0067c0));
+}
+
+.win-infobadge-informational {
+  --InfoBadgeBackground: var(--InfoBadgeInformationalBackground);
+}
+
+.win-infobadge-success {
+  --InfoBadgeBackground: var(--InfoBadgeSuccessBackground);
+}
+
+.win-infobadge-caution {
+  --InfoBadgeBackground: var(--InfoBadgeCautionBackground);
+}
+
+.win-infobadge-critical {
+  --InfoBadgeBackground: var(--InfoBadgeCriticalBackground);
+}

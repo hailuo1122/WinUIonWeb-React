@@ -1,0 +1,108 @@
+.win-calendar-date-picker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.picker-header {
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0 0 8px;
+}
+
+.picker-description {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  margin-top: 4px;
+}
+
+.calendar-date-picker-button {
+  display: grid;
+  grid-template-columns: minmax(0, auto) 32px;
+  min-width: 0;
+  width: auto;
+  height: 32px;
+  border-radius: 4px;
+  gap: 0;
+  --ButtonBorderBrush: var(--ctrl-border-rest, var(--card-stroke));
+  --ButtonBorderBrushTop: var(--ButtonBorderBrush);
+  --ButtonBorderBrushPointerOver: var(--ctrl-border-rest, var(--card-stroke));
+  --ButtonBorderBrushPointerOverTop: var(--ButtonBorderBrushPointerOver);
+  --ButtonBorderBrushPressed: var(--ctrl-border, var(--card-stroke));
+  --ButtonBorderBrushPressedTop: var(--ButtonBorderBrushPressed);
+  --ButtonBorderBrushBottom: var(--ctrl-elevation-bottom, var(--card-stroke));
+  --ButtonBorderBrushPointerOverBottom: var(--ctrl-elevation-bottom, var(--card-stroke));
+  --ButtonBorderBrushPressedBottom: var(--ctrl-border, var(--card-stroke));
+}
+
+.picker-text {
+  min-width: 0;
+  padding: 0 12px 2px;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.picker-text.placeholder {
+  color: var(--text-secondary);
+}
+
+.picker-icon {
+  width: 32px;
+  color: var(--text-secondary);
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'WinUIOnWebIcons', sans-serif;
+  font-size: 12px;
+  line-height: 32px;
+  text-align: center;
+}
+
+.picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+}
+
+.picker-flyout {
+  position: fixed;
+  z-index: 100;
+  --win-acrylic-fill: var(--flyout-bg, var(--layer-default));
+  --calendar-view-fill: transparent;
+  --calendar-view-backdrop: none;
+  isolation: isolate;
+  background: transparent;
+  border: 1px solid var(--ctrl-border, var(--card-stroke));
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+  -webkit-backdrop-filter: var(--flyout-backdrop, blur(30px));
+  backdrop-filter: var(--flyout-backdrop, blur(30px));
+  min-width: 304px;
+}
+
+.picker-flyout-animate {
+  transform-origin: top center;
+  animation: calendar-picker-flyout-in 167ms cubic-bezier(0.1, 0.9, 0.2, 1) both;
+}
+
+@keyframes calendar-picker-flyout-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.picker-flyout .win-calendar-view {
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+}

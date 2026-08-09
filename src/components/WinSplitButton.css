@@ -1,0 +1,100 @@
+.win-split-button {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  border-left: var(--ButtonBorderThemeThickness) solid var(--ButtonBorderBrushCurrent);
+  border-top: var(--ButtonBorderThemeThickness) solid var(--ButtonBorderBrushTopCurrent);
+  border-right: var(--ButtonBorderThemeThickness) solid var(--ButtonBorderBrushCurrent);
+  border-bottom: var(--ButtonBorderThemeThickness) solid var(--ButtonBorderBrushBottomCurrent);
+  border-radius: 4px;
+  overflow: hidden;
+  min-height: 32px;
+  height: 32px;
+  background: transparent;
+  --ButtonBorderThemeThickness: 1px;
+  --ButtonBorderBrush: var(--ControlStrokeColorDefaultBrush, var(--ctrl-border));
+  --ButtonBorderBrushTop: var(--ButtonBorderBrushDefaultTop, var(--ButtonBorderBrush));
+  --ButtonBorderBrushBottom: var(--ButtonBorderBrushDefaultBottom, var(--ctrl-border-accent));
+  --ButtonBorderBrushPointerOver: var(--ButtonBorderBrush);
+  --ButtonBorderBrushPointerOverTop: var(--ButtonBorderBrushTop);
+  --ButtonBorderBrushPointerOverBottom: var(--ButtonBorderBrushBottom);
+  --ButtonBorderBrushPressed: var(--ControlStrokeColorDefaultBrush);
+  --ButtonBorderBrushPressedTop: var(--ButtonBorderBrushPressed);
+  --ButtonBorderBrushPressedBottom: var(--ButtonBorderBrushPressed);
+  --ButtonBorderBrushCurrent: var(--ButtonBorderBrush);
+  --ButtonBorderBrushTopCurrent: var(--ButtonBorderBrushTop);
+  --ButtonBorderBrushBottomCurrent: var(--ButtonBorderBrushBottom);
+  --SplitButtonPadding: 6px 11px 7px;
+  --SplitButtonBorderBrushDivider: var(--ControlStrokeColorDefaultBrush);
+}
+
+.win-split-button.is-checked {
+  --ButtonBorderBrush: var(--AccentButtonBorderBrushDefault, var(--accent-border, var(--accent-base)));
+  --ButtonBorderBrushTop: var(--ButtonBorderBrush);
+  --ButtonBorderBrushBottom: var(--AccentButtonBorderBrushDefaultBottom, var(--accent-border, var(--accent-base)));
+  --ButtonBorderBrushPointerOver: var(--ButtonBorderBrush);
+  --ButtonBorderBrushPointerOverTop: var(--ButtonBorderBrushTop);
+  --ButtonBorderBrushPointerOverBottom: var(--ButtonBorderBrushBottom);
+  --SplitButtonBorderBrushDivider: rgba(0, 0, 0, 0.2157);
+}
+
+.win-split-button.is-checked .win-btn:not(.win-toggle-button) {
+  --ButtonBackground: var(--accent-base);
+  --ButtonBackgroundPointerOver: var(--accent-hover);
+  --ButtonBackgroundPressed: var(--accent-pressed);
+  --ButtonForeground: var(--accent-text);
+  --ButtonForegroundPointerOver: var(--accent-text);
+  --ButtonForegroundPressed: var(--accent-text-secondary);
+  color: var(--accent-text);
+  background: var(--accent-base);
+}
+
+.win-split-button:has(.win-btn:hover) {
+  --ButtonBorderBrushCurrent: var(--ButtonBorderBrushPointerOver);
+  --ButtonBorderBrushTopCurrent: var(--ButtonBorderBrushPointerOverTop);
+  --ButtonBorderBrushBottomCurrent: var(--ButtonBorderBrushPointerOverBottom);
+}
+
+.win-split-button:has(.win-btn:active),
+.win-split-button.is-open {
+  --ButtonBorderBrushCurrent: var(--ButtonBorderBrushPressed);
+  --ButtonBorderBrushTopCurrent: var(--ButtonBorderBrushPressedTop);
+  --ButtonBorderBrushBottomCurrent: var(--ButtonBorderBrushPressedBottom);
+}
+
+.win-split-button .win-btn {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  height: 100%;
+  position: relative;
+  padding: var(--SplitButtonPadding);
+  --ButtonBorderThemeThickness: 0px;
+}
+
+.win-split-button .win-split-main-button {
+  min-width: var(--SplitButtonMainMinWidth, 35px);
+}
+
+.win-split-button .win-btn-separator {
+  width: 1px;
+  margin: 0;
+  background: var(--SplitButtonBorderBrushDivider);
+}
+
+.win-split-button .win-btn-chevron {
+  flex: 0 0 35px;
+  width: 35px;
+  min-width: 35px;
+  padding: 0 12px 0 0;
+  justify-content: flex-end;
+}
+
+.win-split-button .win-btn-chevron .icon {
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'WinUIOnWebIcons', sans-serif;
+  font-size: 12px;
+}
+
+.win-split-custom-flyout {
+  padding: 4px;
+}

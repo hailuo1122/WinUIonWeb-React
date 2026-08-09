@@ -1,0 +1,473 @@
+﻿@import '../styles/theme.css';
+  @import '../styles/animations.css';
+
+  .gallery-app-content {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gallery-nav-host {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+  }
+
+  .gallery-nav-host > .win-nav-shell {
+    width: 100%;
+    height: 100%;
+  }
+
+  .gallery-app-content.has-titlebar {
+    /* WebView2 does not expose titlebar-area-height. WinTitleBar with the
+       search content uses the expanded 48px template height in that host. */
+    --gallery-titlebar-height: max(env(titlebar-area-height, 0px), 48px);
+    height: calc(100% - var(--gallery-titlebar-height));
+    margin-top: var(--gallery-titlebar-height);
+  }
+
+  .gallery-app-content.wco-titlebar {
+    box-sizing: border-box;
+    padding-top: max(env(titlebar-area-height, 0px), 48px);
+  }
+
+  .gallery-titlebar-search {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  /* The UWP WebView host owns the caption buttons outside the web content.
+     Its browser shell does not expose AppWindow.TitleBar.RightInset, so keep
+     the standard three-button 138px inset. WinTitleBar already reserves the
+     official 48px minimum drag region beside it (186px total). */
+  .gallery-titlebar.is-uwp-webview {
+    --TitleBarRightPaddingWidth: 138px;
+  }
+
+  /* 鎼滅储妗嗗湪鏍囬鍙充晶鐨勫唴瀹瑰垪鍐呭眳涓紱鍐呭鍒椾細闅忕獥鍙ｆ敹缂╋紝
+     涓嶄細鍍忕粷瀵瑰眳涓偅鏍风洊浣忓乏渚х殑鍥炬爣鍜屾爣棰樸€?*/
+  .gallery-titlebar .win-titlebar-content {
+    position: static;
+    overflow: visible;
+  }
+
+  /* 鏍囬鏍忓疄闄呭搴﹁繃绐勬椂浼樺厛淇濈暀鏍囬锛岄殣钘忔悳绱㈡锛?     鐢?WinTitleBar 鏍规嵁鑷韩瀹藉害娣诲姞 is-narrow锛屼笉渚濊禆瑙嗗彛濯掍綋鏌ヨ锛?     杩欐牱 PWA overlay / WebView2 涓爣棰樻爮鍖哄煙姣旇鍙ｇ獎鏃朵篃鑳界敓鏁堛€?*/
+  .gallery-titlebar.is-narrow .gallery-titlebar-search,
+  .gallery-titlebar.is-compact .gallery-titlebar-search {
+    display: none !important;
+  }
+
+  /* 绐勬爣棰樻爮鏃舵爣棰樺悗鐨勬悳绱㈡寜閽細鏍峰紡涓庤繑鍥?姹夊牎鎸夐挳淇濇寔涓€鑷?*/
+  .gallery-titlebar-search-button {
+    display: none;
+    box-sizing: border-box;
+    width: 40px;
+    margin: 2px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ControlCornerRadius, 4px);
+    flex: 0 0 auto !important;
+    align-self: stretch;
+    align-items: center;
+    justify-content: center;
+    color: var(--TitleBarForegroundBrush, var(--text-primary));
+    background: var(--TitleBarBackButtonBackground, transparent);
+    cursor: pointer;
+    font-family: var(--SymbolThemeFontFamily, 'WinUIOnWebIcons');
+    font-size: 16px;
+    transition: background var(--fast-duration) var(--fast-out-slow-in), color var(--fast-duration) var(--fast-out-slow-in);
+  }
+
+  .gallery-titlebar.is-narrow .gallery-titlebar-search-button,
+  .gallery-titlebar.is-compact .gallery-titlebar-search-button {
+    display: flex;
+  }
+
+  .gallery-titlebar-search-button:hover {
+    background: var(--TitleBarBackButtonBackgroundPointerOver, var(--subtle-secondary));
+  }
+
+  .gallery-titlebar-search-button:active {
+    background: var(--TitleBarBackButtonBackgroundPressed, var(--subtle-tertiary));
+    color: var(--text-secondary);
+  }
+
+  .gallery-titlebar-search-button-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    line-height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 绐勬爣棰樻爮鏃跺唴瀹瑰垪宸﹀榻愶紝璁╂悳绱㈡寜閽揣璺熸爣棰?*/
+  .gallery-titlebar.is-narrow .win-titlebar-content,
+  .gallery-titlebar.is-compact .win-titlebar-content {
+    justify-content: flex-start;
+    padding: var(--TitleBarCompactContentMargin, 0 16px 0 0);
+  }
+
+  /* 寮瑰嚭鐨勫崟涓悳绱㈡锛氫綅浜庢爣棰樻爮涓嬫柟锛岃窛瑙嗗彛宸︿晶 16px */
+  .gallery-compact-search-popup {
+    position: fixed;
+    top: max(env(titlebar-area-height, 0px), 48px);
+    left: 16px;
+    width: min(350px, calc(100vw - 32px));
+    z-index: 10000;
+  }
+
+  .gallery-compact-search {
+    width: 100%;
+  }
+
+  /* The compact title-bar search is the only Gallery search surface that
+     uses an Acrylic input fill. Replace WinTextBox's normal translucent
+     control layer in every interaction state so it does not stack over the
+     Acrylic backdrop. */
+  .gallery-compact-search.win-auto-suggest-box .win-textbox {
+    --textbox-background: var(--AcrylicInAppFillColorDefaultBrush);
+    --textbox-background-pointer-over: var(--AcrylicInAppFillColorDefaultBrush);
+    --textbox-background-pressed: var(--AcrylicInAppFillColorDefaultBrush);
+    --textbox-background-focused: var(--AcrylicInAppFillColorDefaultBrush);
+    isolation: isolate;
+  }
+
+  .gallery-compact-search.win-auto-suggest-box .win-textbox-border {
+    -webkit-backdrop-filter: var(--flyout-backdrop);
+    backdrop-filter: var(--flyout-backdrop);
+  }
+
+  @font-face {
+    font-family: 'WinUIOnWebIcons';
+    src: url('../assets/Fonts/SEGOEICONS.TTF') format('truetype');
+    font-display: block;
+  }
+
+  body .icon,
+  body .icon-btn,
+  body .ptr-icon-wrapper,
+  body .symbol-icon,
+  body .win-symbol-icon,
+  body .win-asb-icon,
+  body .picker-icon,
+  body .checkbox-glyph,
+  body .win-combo-chevron,
+  body .win-cbf-icon,
+  body .win-cbf-overflow-icon,
+  body .win-expander-header-icon,
+  body .win-expander-arrow,
+  body .infobadge-icon,
+  body .close-icon,
+  body .win-menu-flyout-icon,
+  body .win-menu-flyout-check,
+  body .win-menu-flyout-check-placeholder,
+  body .win-menu-flyout-chevron,
+  body .win-number-spin-button span,
+  body .win-number-compact-indicator span,
+  body .win-number-popup-button span,
+  body .win-password-reveal span,
+  body .win-rating-glyph,
+  body .scrollbar-button,
+  body .win-settings-card-icon,
+  body .win-settings-card-action-icon,
+  body .win-teaching-tip-icon,
+  body .win-teaching-tip-close,
+  body .win-textbox-delete-glyph,
+  body .font-icon,
+  body .icon-glyph,
+  body .icon-preview-glyph,
+  body .group-icon,
+  body .tree-icon {
+    font-family: 'WinUIOnWebIcons';
+  }
+
+  .page-header {
+    font-size: 28px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+  }
+
+  .control-example-description {
+    margin: 28px 0 -4px 0;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .basic-input-example-theme:has(.example-display[data-theme='light']) .example-container {
+    color-scheme: light;
+    --text-primary: rgba(0, 0, 0, 0.89);
+    --text-secondary: rgba(0, 0, 0, 0.62);
+    --text-tertiary: rgba(0, 0, 0, 0.45);
+    --text-disabled: rgba(0, 0, 0, 0.36);
+    --SystemControlForegroundBaseMediumBrush: rgba(0, 0, 0, 0.60);
+    --SystemControlHighlightAltBaseMediumHighBrush: rgba(0, 0, 0, 0.80);
+    --SystemControlHighlightAltBaseHighBrush: #000000;
+    --SystemControlDisabledBaseMediumLowBrush: rgba(0, 0, 0, 0.40);
+    --layer-default: rgba(255, 255, 255, 0.50);
+    --card-bg: rgba(255, 255, 255, 0.70);
+    --card-bg-secondary: rgba(246, 246, 246, 0.50);
+    --card-stroke: rgba(0, 0, 0, 0.06);
+    --stroke-divider: rgba(0, 0, 0, 0.06);
+    --NavigationViewItemSeparatorForeground: var(--stroke-divider);
+    --stroke-surface-flyout: rgba(0, 0, 0, 0.06);
+    --flyout-bg: rgba(252, 252, 252, 0.92);
+    --flyout-backdrop: blur(30px) saturate(160%) brightness(1.02);
+    --ctrl-fill-default: rgba(255, 255, 255, 0.70);
+    --ctrl-fill-secondary: rgba(249, 249, 249, 0.50);
+    --ctrl-fill-tertiary: rgba(249, 249, 249, 0.30);
+    --ctrl-fill-disabled: rgba(249, 249, 249, 0.30);
+    --ctrl-fill-input-active: #FFFFFF;
+    --control-fill-color-default: var(--ctrl-fill-default);
+    --control-fill-color-secondary: var(--ctrl-fill-secondary);
+    --control-fill-color-tertiary: var(--ctrl-fill-tertiary);
+    --control-fill-color-disabled: var(--ctrl-fill-disabled);
+    --control-fill-color-input-active: var(--ctrl-fill-input-active);
+    --control-fill-input-active: var(--ctrl-fill-input-active);
+    --ctrl-solid-fill: #FFFFFF;
+    --ctrl-border: rgba(0, 0, 0, 0.06);
+    --ctrl-border-rest: rgba(0, 0, 0, 0.06);
+    --ctrl-border-accent: rgba(0, 0, 0, 0.16);
+    --control-stroke-color-default: var(--ctrl-border-rest);
+    --control-strong-stroke-color-default: rgba(0, 0, 0, 0.45);
+    --ctrl-strong-fill: rgba(0, 0, 0, 0.45);
+    --ctrl-strong-stroke: rgba(0, 0, 0, 0.45);
+    --ctrl-strong-stroke-disabled: rgba(0, 0, 0, 0.22);
+    --ctrl-elevation-top: rgba(255, 255, 255, 0.08);
+    --ctrl-elevation-bottom: rgba(0, 0, 0, 0.16);
+    --subtle-secondary: rgba(0, 0, 0, 0.04);
+    --subtle-tertiary: rgba(0, 0, 0, 0.02);
+    --subtle-pressed: rgba(0, 0, 0, 0.06);
+    --accent-base: #0067C0;
+    --accent-hover: rgba(0, 103, 192, 0.90);
+    --accent-pressed: rgba(0, 103, 192, 0.80);
+    --accent-aa-fill: #004E8C;
+    --accent-aa-text: #FFFFFF;
+    --accent-fill-disabled: rgba(0, 0, 0, 0.22);
+    --accent-text: #FFFFFF;
+    --accent-text-secondary: rgba(255, 255, 255, 0.70);
+    --TextOnAccentFillColorPrimaryBrush: #FFFFFF;
+    --TextOnAccentFillColorSecondaryBrush: rgba(255, 255, 255, 0.70);
+    --accent-border: rgba(255, 255, 255, 0.08);
+    --accent-border-accent: rgba(0, 0, 0, 0.40);
+    --button-stroke: rgba(0, 0, 0, 0.06);
+    --button-stroke-bottom: rgba(0, 0, 0, 0.16);
+    --button-stroke-pressed: rgba(0, 0, 0, 0.06);
+    --button-stroke-pressed-bottom: rgba(0, 0, 0, 0.06);
+    --toggle-border: rgba(0, 0, 0, 0.45);
+    --toggle-thumb: rgba(0, 0, 0, 0.61);
+    --toggle-thumb-hover: rgba(0, 0, 0, 0.89);
+    --toggle-on-thumb: #FFFFFF;
+    --radio-border: rgba(0, 0, 0, 0.45);
+    --system-accent-color-dark-1: var(--accent-base);
+    --AccentFillColorDefaultBrush: #0067C0;
+    --TextFillColorInverseBrush: #FFFFFF;
+    --CardStrokeColorDefaultBrush: rgba(0, 0, 0, 0.06);
+    --NavigationViewContentGridBorderBrush: #E5E5E5;
+    --NavigationViewContentBackground: rgba(249, 249, 249, 0.50);
+    --SystemFillColorAttentionBrush: #0067C0;
+    --SystemFillColorSuccessBrush: #0F7B0F;
+    --SystemFillColorCautionBrush: #9D5D00;
+    --SystemFillColorCriticalBrush: #C42B1C;
+    --SystemFillColorSolidNeutralBrush: #8A8A8A;
+    --SystemFillColorAttentionBackgroundBrush: rgba(246, 246, 246, 0.50);
+    --SystemFillColorSuccessBackgroundBrush: #DFF6DD;
+    --SystemFillColorCautionBackgroundBrush: #FFF4CE;
+    --SystemFillColorCriticalBackgroundBrush: #FDE7E9;
+    --SystemFillColorSolidNeutralBackgroundBrush: #F3F3F3;
+    --control-example-display-bg: #FFFFFF;
+    --layer-fill-color-default: var(--layer-default);
+    --layer-on-acrylic-fill-color-default: var(--layer-default);
+    --surface-stroke-color-flyout: var(--stroke-surface-flyout);
+    --subtle-fill-color-secondary: var(--subtle-secondary);
+    --subtle-fill-color-tertiary: var(--subtle-tertiary);
+    --divider-stroke: var(--stroke-divider);
+    --divider-stroke-default: var(--stroke-divider);
+    --divider-stroke-color-default: var(--stroke-divider);
+    --flyout-background: var(--flyout-bg);
+  }
+
+  .basic-input-example-theme:has(.example-display[data-theme='dark']) .example-container {
+    color-scheme: dark;
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(255, 255, 255, 0.77);
+    --text-tertiary: rgba(255, 255, 255, 0.53);
+    --text-disabled: rgba(255, 255, 255, 0.36);
+    --SystemControlForegroundBaseMediumBrush: rgba(255, 255, 255, 0.60);
+    --SystemControlHighlightAltBaseMediumHighBrush: rgba(255, 255, 255, 0.80);
+    --SystemControlHighlightAltBaseHighBrush: #FFFFFF;
+    --SystemControlDisabledBaseMediumLowBrush: rgba(255, 255, 255, 0.40);
+    --layer-default: rgba(58, 58, 58, 0.30);
+    --card-bg: #2B2B2B;
+    --card-bg-secondary: #252525;
+    --card-stroke: rgba(0, 0, 0, 0.10);
+    --stroke-divider: rgba(255, 255, 255, 0.08);
+    --NavigationViewItemSeparatorForeground: var(--stroke-divider);
+    --stroke-surface-flyout: rgba(0, 0, 0, 0.20);
+    --flyout-bg: rgba(44, 44, 44, 0.86);
+    --flyout-backdrop: blur(44px) saturate(190%) brightness(1.22) contrast(1.05);
+    --ctrl-fill-default: rgba(255, 255, 255, 0.0605);
+    --ctrl-fill-secondary: rgba(255, 255, 255, 0.0837);
+    --ctrl-fill-tertiary: rgba(255, 255, 255, 0.0326);
+    --ctrl-fill-disabled: rgba(255, 255, 255, 0.04);
+    --ctrl-fill-input-active: rgba(30, 30, 30, 0.70);
+    --control-fill-color-default: var(--ctrl-fill-default);
+    --control-fill-color-secondary: var(--ctrl-fill-secondary);
+    --control-fill-color-tertiary: var(--ctrl-fill-tertiary);
+    --control-fill-color-disabled: var(--ctrl-fill-disabled);
+    --control-fill-color-input-active: var(--ctrl-fill-input-active);
+    --control-fill-input-active: var(--ctrl-fill-input-active);
+    --ctrl-solid-fill: #202020;
+    --ctrl-border: rgba(255, 255, 255, 0.07);
+    --ctrl-border-rest: rgba(0, 0, 0, 0.07);
+    --ctrl-border-accent: rgba(255, 255, 255, 0.09);
+    --control-stroke-color-default: var(--ctrl-border);
+    --control-strong-stroke-color-default: rgba(255, 255, 255, 0.54);
+    --ctrl-strong-fill: rgba(255, 255, 255, 0.54);
+    --ctrl-strong-stroke: rgba(255, 255, 255, 0.54);
+    --ctrl-strong-stroke-disabled: rgba(255, 255, 255, 0.16);
+    --ctrl-elevation-top: rgba(255, 255, 255, 0.09);
+    --ctrl-elevation-bottom: rgba(0, 0, 0, 0.14);
+    --subtle-secondary: rgba(255, 255, 255, 0.06);
+    --subtle-tertiary: rgba(255, 255, 255, 0.04);
+    --subtle-pressed: rgba(255, 255, 255, 0.03);
+    --accent-base: #4CC2FF;
+    --accent-hover: rgba(96, 205, 255, 0.90);
+    --accent-pressed: rgba(96, 205, 255, 0.80);
+    --accent-aa-fill: #79D2FF;
+    --accent-aa-text: #000000;
+    --accent-fill-disabled: rgba(255, 255, 255, 0.16);
+    --accent-text: #000000;
+    --accent-text-secondary: rgba(0, 0, 0, 0.50);
+    --TextOnAccentFillColorPrimaryBrush: #000000;
+    --TextOnAccentFillColorSecondaryBrush: rgba(0, 0, 0, 0.50);
+    --accent-border: rgba(0, 0, 0, 0.14);
+    --accent-border-accent: rgba(255, 255, 255, 0.08);
+    --button-stroke: rgba(255, 255, 255, 0.0075);
+    --button-stroke-bottom: rgba(255, 255, 255, 0.05);
+    --button-stroke-pressed: rgba(255, 255, 255, 0.07);
+    --button-stroke-pressed-bottom: rgba(255, 255, 255, 0.07);
+    --toggle-border: rgba(255, 255, 255, 0.54);
+    --toggle-thumb: rgba(255, 255, 255, 0.79);
+    --toggle-thumb-hover: #FFFFFF;
+    --toggle-on-thumb: #000000;
+    --radio-border: rgba(255, 255, 255, 0.54);
+    --system-accent-color-light-2: var(--accent-base);
+    --AccentFillColorDefaultBrush: #4CC2FF;
+    --TextFillColorInverseBrush: rgba(0, 0, 0, 0.89);
+    --CardStrokeColorDefaultBrush: rgba(0, 0, 0, 0.10);
+    --NavigationViewContentGridBorderBrush: #1D1D1D;
+    --NavigationViewContentBackground: rgba(48, 48, 48, 0.30);
+    --SystemFillColorAttentionBrush: #4CC2FF;
+    --SystemFillColorSuccessBrush: #6CCB5F;
+    --SystemFillColorCautionBrush: #FCE100;
+    --SystemFillColorCriticalBrush: #FF99A4;
+    --SystemFillColorSolidNeutralBrush: #9D9D9D;
+    --SystemFillColorAttentionBackgroundBrush: rgba(255, 255, 255, 0.0314);
+    --SystemFillColorSuccessBackgroundBrush: #393D1B;
+    --SystemFillColorCautionBackgroundBrush: #433519;
+    --SystemFillColorCriticalBackgroundBrush: #442726;
+    --SystemFillColorSolidNeutralBackgroundBrush: #2E2E2E;
+    --control-example-display-bg: #202020;
+    --layer-fill-color-default: var(--layer-default);
+    --layer-on-acrylic-fill-color-default: var(--layer-default);
+    --surface-stroke-color-flyout: var(--stroke-surface-flyout);
+    --subtle-fill-color-secondary: var(--subtle-secondary);
+    --subtle-fill-color-tertiary: var(--subtle-tertiary);
+    --divider-stroke: var(--stroke-divider);
+    --divider-stroke-default: var(--stroke-divider);
+    --divider-stroke-color-default: var(--stroke-divider);
+    --flyout-background: var(--flyout-bg);
+  }
+
+  .grid-sample-item {
+    width: 190px;
+    height: 160px;
+    background: var(--card-bg-secondary);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .grid-img {
+    width: 100%;
+    height: 130px;
+  }
+
+  .page-view {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+    .page-view.active {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      gap: 4px;
+    }
+
+    .page-view.active > .gallery-page-scroll,
+    .page-view.active > .gallery-home-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .page-view.active > .win-page-header {
+      flex: 0 0 auto;
+    }
+
+    .page-view.active.has-page-header > .gallery-item-page {
+      flex: 1 1 auto;
+      height: 100%;
+      min-height: 0;
+      padding-top: 0;
+      overflow: hidden;
+    }
+
+    .page-view.active.has-page-header > .gallery-page-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    /* PageHeader is owned by the gallery shell. Hide the legacy per-page
+       title/action row so merged pages do not render duplicate headers. */
+    .page-view.active.has-page-header .page-heading.page-header,
+    .page-view.active.has-page-header .page-heading > .page-header,
+    .page-view.active.has-page-header .page-heading > h1.page-header,
+    .page-view.active.has-page-header .page-heading .page-title,
+    .page-view.active.has-page-header .page-heading .page-header-actions,
+    .page-view.active.has-page-header .page-heading .header-actions,
+    .page-view.active.has-page-header .page-heading .page-actions,
+    .page-view.active.has-page-header .gallery-page-content > .page-header,
+    .page-view.active.has-page-header .gallery-page-content > .page-header-section,
+    .page-view.active.has-page-header .gallery-page-content > .win-text-block.page-header,
+    .page-view.active.has-page-header .gallery-page-content > h1.page-header {
+      display: none;
+    }
+
+    .page-view.active.has-page-header .page-heading {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+  .win-nav-content-inner {
+    position: relative;
+  }

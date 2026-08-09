@@ -1,0 +1,94 @@
+.win-flip-view {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  background: var(--card-bg, transparent);
+}
+
+.flip-view-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 250ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+.win-flip-view.vertical .flip-view-track {
+  flex-direction: column;
+}
+
+.flip-view-item {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.flip-btn {
+  position: absolute;
+  isolation: isolate;
+  background: transparent;
+  -webkit-backdrop-filter: var(--flyout-backdrop, blur(30px));
+  backdrop-filter: var(--flyout-backdrop, blur(30px));
+  border: 1px solid var(--card-stroke);
+  border-radius: 4px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  padding: 0;
+}
+
+.flip-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--flyout-bg, var(--card-bg));
+}
+
+.flip-btn .flip-arrow {
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', 'WinUIOnWebIcons', sans-serif;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.win-flip-view.horizontal .flip-btn {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 38px;
+}
+
+.win-flip-view.horizontal .flip-btn.prev {
+  left: 4px;
+}
+
+.win-flip-view.horizontal .flip-btn.next {
+  right: 4px;
+}
+
+.win-flip-view.vertical .flip-btn {
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 16px;
+}
+
+.win-flip-view.vertical .flip-btn.prev {
+  top: 4px;
+}
+
+.win-flip-view.vertical .flip-btn.next {
+  bottom: 4px;
+}

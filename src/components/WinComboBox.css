@@ -1,0 +1,286 @@
+﻿.win-combo-box {
+  position: relative;
+  display: inline-block;
+  min-width: 64px;
+  vertical-align: top;
+  color: var(--text-primary);
+  font-family: var(--ContentControlThemeFontFamily, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif);
+  font-size: var(--ControlContentThemeFontSize, 14px);
+}
+
+.win-combo-header {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.win-combo-btn {
+  width: 100%;
+  min-width: 120px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px;
+  gap: 0;
+  align-items: stretch;
+  text-align: left;
+}
+
+.win-combo-content {
+  min-width: 0;
+  padding: 5px 0 7px 12px;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win-combo-content.is-placeholder {
+  color: var(--text-secondary);
+}
+
+.win-combo-editable {
+  width: 100%;
+  min-width: 120px;
+  height: 32px;
+  min-height: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px;
+  align-items: stretch;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.win-combo-edit-display {
+  grid-row: 1;
+  grid-column: 1 / -1;
+}
+
+.win-combo-textbox {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  min-height: 32px;
+}
+
+.win-combo-textbox .win-textbox-border {
+  height: 32px;
+  min-height: 32px;
+}
+
+.win-combo-textbox .win-textbox-content {
+  height: 30px;
+  min-height: 30px;
+}
+
+.win-combo-textbox .win-textbox-field {
+  height: 30px;
+  min-height: 0;
+  padding: 5px 38px 6px 11px;
+  line-height: 19px;
+}
+
+.win-combo-drop-down-button {
+  grid-row: 1;
+  grid-column: 2;
+  z-index: 1;
+  appearance: none;
+  width: 30px;
+  min-width: 30px;
+  height: 24px;
+  margin: 4px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+
+.win-combo-drop-down-button:hover {
+  background: var(--subtle-secondary);
+}
+
+.win-combo-drop-down-button:active {
+  background: var(--subtle-tertiary);
+}
+
+.win-combo-chevron {
+  grid-row: 1;
+  grid-column: 2;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  margin: 0 14px 0 0;
+  place-self: center end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--text-secondary);
+  font-size: 0;
+  line-height: 12px;
+}
+
+.win-combo-box.is-disabled {
+  color: var(--text-disabled);
+}
+
+.win-combo-box.is-disabled .win-combo-header,
+.win-combo-box.is-disabled .win-combo-btn,
+.win-combo-box.is-disabled .win-combo-chevron {
+  color: var(--text-disabled);
+}
+
+.win-combo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.win-combo-flyout {
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  min-width: 80px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--text-primary);
+  --win-acrylic-fill: var(--flyout-bg);
+  isolation: isolate;
+  background: transparent;
+  border: 1px solid var(--stroke-surface-flyout);
+  border-radius: 8px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: var(--flyout-backdrop);
+  backdrop-filter: var(--flyout-backdrop);
+}
+
+.win-combo-flyout.edge-square-top {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.win-combo-flyout.edge-square-bottom {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.win-combo-scroll-viewer {
+  width: 100%;
+  height: 100%;
+  max-height: inherit;
+}
+
+.win-combo-scroll-viewer .win-scroll-viewer-viewport {
+  max-height: inherit;
+}
+
+.win-combo-scroll-viewer .scroll-content {
+  min-width: 100%;
+}
+
+.win-combo-items-presenter {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 0;
+}
+
+.win-combo-flyout.touch-input .win-combo-items-presenter {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.win-combo-item {
+  appearance: none;
+  position: relative;
+  width: 100%;
+  min-width: max-content;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  font: inherit;
+  line-height: 20px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.win-combo-item-layout {
+  position: relative;
+  width: calc(100% - 10px);
+  min-height: 32px;
+  margin: 2px 5px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  border-radius: 3px;
+}
+
+.win-combo-item-content {
+  min-width: 0;
+  padding: 5px 11px 7px;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.win-combo-flyout.touch-input .win-combo-item-layout {
+  min-height: 44px;
+}
+
+.win-combo-flyout.touch-input .win-combo-item-content {
+  padding: 11px 11px 13px;
+}
+
+.win-combo-item:hover .win-combo-item-layout {
+  background: var(--subtle-secondary);
+}
+
+.win-combo-item:active .win-combo-item-layout {
+  color: var(--text-secondary);
+  background: var(--subtle-tertiary);
+}
+
+.win-combo-item.selected .win-combo-item-layout {
+  background: var(--subtle-secondary);
+}
+
+.win-combo-item.selected:hover .win-combo-item-layout {
+  background: var(--subtle-tertiary);
+}
+
+.win-combo-item:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: -2px;
+}
+
+.win-combo-item-pill {
+  position: absolute;
+  left: 1px;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  border-radius: 1.5px;
+  background: var(--accent-base);
+  transform: translateY(-50%);
+  transition: height 167ms cubic-bezier(0, 0, 0, 1);
+}
+
+.win-combo-item.selected:active .win-combo-item-pill {
+  height: 10px;
+}
